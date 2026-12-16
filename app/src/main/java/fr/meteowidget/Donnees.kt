@@ -51,7 +51,12 @@ object Donnees {
     private const val FICHIER_JS = "meteo-calculs.js"
     private const val FICHIER_CALCUL = "calcul.json"
     private const val FICHIER_AIR = "air.json"
-    private val NIVEAUX = mapOf("Vert" to 0, "Jaune" to 1, "Orange" to 2, "Rouge" to 3)
+    // État de l'alerte : en français (anciennes versions de Home Assistant) ou en anglais
+    // (green / yellow / orange / red depuis fin 2026) ; les phénomènes restent en français
+    private val NIVEAUX = mapOf(
+        "Vert" to 0, "Jaune" to 1, "Orange" to 2, "Rouge" to 3,
+        "green" to 0, "yellow" to 1, "orange" to 2, "red" to 3,
+    )
     private val INTENSITES = mapOf("Temps sec" to 0, "Pluie faible" to 1, "Pluie modérée" to 2, "Pluie forte" to 3)
 
     private const val VARS_DEFAUT = "temperature_2m,precipitation,cloud_cover,cloud_cover_low,wind_speed_10m," +
