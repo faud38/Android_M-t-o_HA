@@ -26,3 +26,4 @@ Le numéro de version de l'application est le numéro de compilation GitHub (v1,
 | 27/11/2026 | Risque de grisaille (mer de nuages) : mention « grisaille ? » sur le Grand widget et dans le détail ; humidité demandée à Open-Meteo ; copie de secours des règles en version 10 |
 | 27/11/2026 | Écran de détail : repère « grisaille ? » dans la barre des jours et bandeau « Risque de grisaille » pour le jour concerné |
 | 16/12/2026 | Vigilance de nouveau affichée : Home Assistant donne désormais le niveau en anglais (yellow, orange, red) |
+| 16/12/2026 | Qualité de l'air masquée quand Open-Meteo renvoie des valeurs toutes à zéro (trou de données) au lieu d'un faux « Bon · 0 » |

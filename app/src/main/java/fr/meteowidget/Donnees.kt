@@ -239,7 +239,9 @@ object Donnees {
             val cur = j.getJSONObject("current")
             fun v(k: String) = cur.optDouble(k).takeIf { !it.isNaN() }
             val indice = v("european_aqi")
-            if (indice == null) {
+            // Open-Meteo renvoie parfois tout à 0 (trou de données) : air masqué plutôt qu'un faux « bon · 0 »
+            val vide = listOfNotNull(indice, v("pm2_5"), v("pm10"), v("ozone"), v("nitrogen_dioxide")).all { it == 0.0 }
+            if (indice == null || vide) {
                 null
             } else {
                 val h = j.optJSONObject("hourly")
