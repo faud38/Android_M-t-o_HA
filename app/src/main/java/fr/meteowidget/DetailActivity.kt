@@ -73,10 +73,11 @@ class DetailActivity : Activity() {
             racine.addView(TextView(this).apply {
                 text = "⚠  Vigilance ${Dessin.NOMS_VIG[n]}" + if (ph.isNotBlank()) "\n$ph" else ""
                 textSize = 14f
-                setTextColor(coul)
+                // Fond plus franc (jaune 20 %, orange/rouge 28 %) et texte clair de la même couleur
+                setTextColor(intArrayOf(0, 0xFFFFEE58.toInt(), 0xFFFFB74D.toInt(), 0xFFEF9A9A.toInt())[n])
                 setPadding(px(14f), px(10f), px(14f), px(10f))
                 background = GradientDrawable().apply {
-                    setColor((coul and 0x00FFFFFF) or 0x26000000)
+                    setColor((coul and 0x00FFFFFF) or (if (n == 1) 0x33000000 else 0x47000000))
                     cornerRadius = 10 * d
                     setStroke(px(1f), coul)
                 }
